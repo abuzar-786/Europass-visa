@@ -18,7 +18,8 @@ export default function CountryList({ selectedCountry, onSelectCountry }: Countr
     'Czech Republic',
     'Denmark',
     'Estonia',
-    'Finland'
+    'Finland',
+    'Serbia'
   ];
 
   const extraCountries = [
@@ -45,7 +46,9 @@ export default function CountryList({ selectedCountry, onSelectCountry }: Countr
     'Ukraine'
   ];
 
-  const currentList = isExpanded ? [...initialCountries, ...extraCountries] : initialCountries;
+  const currentList = isExpanded 
+    ? [...initialCountries, ...extraCountries].sort((a, b) => a.localeCompare(b)) 
+    : initialCountries;
 
   return (
     <div className="space-y-6 max-w-sm mx-auto">

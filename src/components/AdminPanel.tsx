@@ -30,7 +30,7 @@ export default function AdminPanel() {
 
   const countries = [
     'Luxembourg', 'Sweden', 'Portugal', 'Switzerland', 'Spain', 
-    'Ukraine', 'Turkey', 'Slovenia', 'Slovakia', 'Germany', 'France', 'Netherlands'
+    'Ukraine', 'Turkey', 'Slovenia', 'Slovakia', 'Germany', 'France', 'Netherlands', 'Serbia'
   ];
 
   const purposes = [
