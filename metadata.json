@@ -1,0 +1,6 @@
+{
+  "name": "Europass & Visa Status Tracker",
+  "description": "An official-looking Europass clone featuring interactive job searches, a dynamic carousel, and a full-stack Schengen visa application status tracking system with an administrative control panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
