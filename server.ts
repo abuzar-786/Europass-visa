@@ -192,8 +192,24 @@ app.delete('/api/visa-applications/:appNumber', (req, res) => {
 async function bootstrap() {
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: false,
+      },
       appType: 'spa',
+      plugins: [
+        {
+          name: 'disable-vite-client-ws',
+          transform(code, id) {
+            if (id.includes('vite/dist/client/client.mjs')) {
+              return code.replace(
+                'transport.connect(createHMRHandler(handleMessage));',
+                '// HMR WebSocket disabled'
+              );
+            }
+          },
+        },
+      ],
     });
     app.use(vite.middlewares);
     console.log("Vite development server middleware loaded.");
