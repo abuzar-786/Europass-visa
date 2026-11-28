@@ -18,6 +18,20 @@ export default function VisaDetails({ application, onBack }: VisaDetailsProps) {
     statusColor = "text-blue-600 font-black";
   }
 
+  const formatSalary = (salary: number | string | undefined): string => {
+    if (typeof salary === 'number') {
+      return salary > 0 ? `${salary} EUR` : 'N/A';
+    }
+    const trimmed = String(salary ?? '').trim();
+    if (!trimmed || trimmed === '0') {
+      return 'N/A';
+    }
+    if (/^\d+([.,]\d+)?$/.test(trimmed)) {
+      return `${trimmed} EUR`;
+    }
+    return trimmed;
+  };
+
   const tableFields = [
     { label: 'Name', value: application.name },
     { label: 'Application Number', value: application.applicationNumber },
@@ -29,7 +43,7 @@ export default function VisaDetails({ application, onBack }: VisaDetailsProps) {
     { label: 'Passport Number', value: application.passportNumber },
     { label: 'Passport Issue Date', value: application.passportIssueDate },
     { label: 'Passport Expiry Date', value: application.passportExpiryDate },
-    { label: 'Salary', value: application.salary > 0 ? `${application.salary} EUR` : 'N/A' },
+    { label: 'Salary', value: formatSalary(application.salary) },
     { label: 'Status', value: application.status, isStatus: true }
   ];
 

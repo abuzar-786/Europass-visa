@@ -10,7 +10,7 @@ export interface VisaApplication {
   passportNumber: string;
   passportIssueDate: string; // e.g. "20/05/2026"
   passportExpiryDate: string; // e.g. "19/05/2036"
-  salary: number; // e.g. 3205
+  salary: number | string; // e.g. 3205 or "2640 Euro"
   status: 'Approved' | 'Pending' | 'Rejected' | 'Under Review';
   createdAt?: string;
 }

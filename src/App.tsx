@@ -71,7 +71,7 @@ export default function App() {
           passportNumber: record.passport_number || record.passportNumber || 'N/A',
           passportIssueDate: record.passport_issue_date || record.passportIssueDate || 'N/A',
           passportExpiryDate: record.passport_expiry_date || record.passportExpiryDate || 'N/A',
-          salary: Number(record.salary || 0),
+          salary: typeof record.salary === 'string' ? record.salary.trim() : (record.salary ?? record.Salary ?? ''),
           status: record.status || 'Pending'
         };
         setLookupApplication(mappedApp);

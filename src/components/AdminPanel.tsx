@@ -109,7 +109,7 @@ export default function AdminPanel() {
       passportNumber: app.passportNumber,
       passportIssueDate: app.passportIssueDate,
       passportExpiryDate: app.passportExpiryDate,
-      salary: app.salary,
+      salary: typeof app.salary === 'number' ? app.salary : (parseFloat(String(app.salary).replace(/[^\d.]/g, '')) || 0),
       status: app.status
     });
     setIsFormOpen(true);
@@ -291,7 +291,9 @@ export default function AdminPanel() {
                       <td className="p-4">{app.issuingAuthority}</td>
                       <td className="p-4 text-gray-600">{app.purposeOfVisit}</td>
                       <td className="p-4 font-semibold text-gray-900">
-                        {app.salary > 0 ? `€${app.salary.toLocaleString()}` : 'N/A'}
+                        {typeof app.salary === 'number'
+                          ? (app.salary > 0 ? `€${app.salary.toLocaleString()}` : 'N/A')
+                          : (app.salary || 'N/A')}
                       </td>
                       <td className="p-4">
                         <span className={`px-2 py-1 rounded border font-bold text-[10px] uppercase ${statusColor}`}>
