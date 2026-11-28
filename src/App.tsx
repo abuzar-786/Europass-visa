@@ -60,11 +60,21 @@ export default function App() {
       const data = await response.json();
       if (Array.isArray(data) && data.length > 0) {
         const record = data[0];
+        const getPhoneFromRecord = (rec: Record<string, any>): string => {
+          const aliases = ['phone', 'phone_number', 'phonenumber', 'mobile', 'mobilenumber', 'contact', 'contactnumber'];
+          for (const [key, val] of Object.entries(rec)) {
+            const normKey = key.trim().toLowerCase().replace(/[\s_-]+/g, '');
+            if (aliases.includes(normKey) && val !== undefined && val !== null && String(val).trim() !== '') {
+              return String(val).trim();
+            }
+          }
+          return '';
+        };
         const mappedApp: VisaApplication = {
           name: record.applicant_name || record.name || 'N/A',
           applicationNumber: record.evisa_number || record.applicationNumber || appNumber,
           email: record.email || 'N/A',
-          phone: record.phone || 'N/A',
+          phone: getPhoneFromRecord(record) || 'N/A',
           issuingAuthority: record.issuing_authority || record.issuingAuthority || 'European Commission',
           purposeOfVisit: record.purpose_of_visit || record.purposeOfVisit || 'Employment',
           dateOfBirth: record.date_of_birth || record.dateOfBirth || 'N/A',

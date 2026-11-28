@@ -36,7 +36,7 @@ export default function VisaDetails({ application, onBack }: VisaDetailsProps) {
     { label: 'Name', value: application.name },
     { label: 'Application Number', value: application.applicationNumber },
     { label: 'Email', value: application.email || 'N/A' },
-    { label: 'Phone', value: application.phone || 'N/A' },
+    { label: 'Phone', value: String(application.phone ?? '').trim() || 'N/A' },
     { label: 'Issuing Authority', value: application.issuingAuthority },
     { label: 'Purpose of Visit', value: application.purposeOfVisit },
     { label: 'Date of Birth', value: application.dateOfBirth },
